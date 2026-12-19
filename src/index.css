@@ -1,0 +1,389 @@
+@import "tailwindcss";
+@font-face {
+  font-family: Office;
+  src: url("./ui.ttf");
+}
+body {
+  font-family: Office, Inter, "PingFang SC", "Microsoft Yahei", sans-serif;
+  overflow: hidden;
+  color: #303035;
+  background: #f3f3f5;
+}
+main {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, #fcfaf8, #eeeef2);
+}
+canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+button,
+a {
+  cursor: pointer;
+}
+header,
+aside,
+footer,
+section,
+.files,
+p {
+  position: absolute;
+}
+header,
+aside,
+button,
+.guide,
+nav {
+  display: flex;
+  align-items: center;
+}
+header {
+  top: 30px;
+  left: 34px;
+  gap: 13px;
+  pointer-events: none;
+  color: #ba6d43;
+}
+strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.35;
+  color: #28272a;
+  letter-spacing: 2px;
+}
+small {
+  display: block;
+  font: bold 10px Arial;
+  letter-spacing: 2px;
+  margin-top: 4px;
+  color: #858183;
+}
+aside {
+  top: 30px;
+  right: 32px;
+  gap: 12px;
+}
+.panel {
+  background: #ffffffef;
+  border: 1px solid #ffffffc9;
+  box-shadow:
+    0 4px 16px #302b2410,
+    0 1px 3px #302a2412;
+  border-radius: 13px;
+  backdrop-filter: blur(14px);
+}
+button {
+  justify-content: center;
+  height: 44px;
+  padding: 0 16px;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: 0.18s;
+  border-radius: 10px;
+}
+button svg,
+.guide svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+button:hover,
+a:hover {
+  background: #f9ede5;
+  color: #a8582f;
+}
+button:active {
+  transform: scale(0.96);
+}
+i {
+  background: #aaa;
+  border-radius: 20px;
+  width: 32px;
+  padding: 3px;
+  display: block;
+}
+i:after {
+  display: block;
+  width: 13px;
+  height: 13px;
+  background: white;
+  content: "";
+  border-radius: 100%;
+  transition: 0.2s;
+}
+[aria-checked="true"] i {
+  background: #c27649;
+}
+[aria-checked="true"] i:after {
+  transform: translateX(13px);
+}
+.square,
+section button {
+  padding: 0;
+  width: 44px;
+}
+section {
+  right: 32px;
+  top: 48%;
+  transform: translateY(-50%);
+  padding: 3px;
+}
+section svg {
+  width: 21px;
+  height: 21px;
+}
+hr {
+  margin: 2px 8px;
+  border-color: #e6e3e0;
+}
+footer {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+nav.panel {
+  padding: 7px;
+  gap: 4px;
+  border-radius: 18px;
+  box-shadow:
+    0 6px 30px #32261b16,
+    0 2px 5px #3324190a;
+}
+nav button {
+  height: 46px;
+  padding: 0 clamp(12px, 1.32vw, 24px);
+  font-size: 15px;
+  color: #4f4d4d;
+}
+.active,
+.active:hover {
+  color: white;
+  background: #ba7047;
+  box-shadow: 0 3px 7px #9e4c2333;
+}
+.guide {
+  justify-content: center;
+  font-size: 12px;
+  gap: 7px;
+  color: #78787d;
+  margin-top: 16px;
+}
+.guide svg {
+  width: 15px;
+  height: 15px;
+  margin-left: 18px;
+}
+.guide svg:first-child {
+  margin: 0;
+}
+.files {
+  bottom: 34px;
+  left: 32px;
+}
+.links {
+  display: grid;
+  padding: 6px;
+  margin-bottom: 10px;
+}
+a {
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+p {
+  top: 50%;
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 1020px) {
+  nav button {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    min-width: 68px;
+    height: 55px;
+    padding: 0 8px;
+  }
+  header {
+    top: 18px;
+    left: 18px;
+  }
+  aside {
+    top: 18px;
+    right: 18px;
+  }
+  section {
+    right: 16px;
+  }
+  .files {
+    left: 16px;
+  }
+}
+@media (max-width: 740px) {
+  strong {
+    font-size: 16px;
+  }
+  small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  header {
+    gap: 6px;
+  }
+  header svg {
+    width: 29px;
+  }
+  aside {
+    gap: 6px;
+  }
+  .capture,
+  .switch {
+    font-size: 0;
+    gap: 0;
+    padding: 0 9px;
+  }
+  .switch i {
+    margin-left: 6px;
+  }
+  footer {
+    bottom: 14px;
+    width: 96%;
+  }
+  nav.panel {
+    overflow: auto;
+    scrollbar-width: none;
+    justify-content: safe center;
+  }
+  .files {
+    bottom: 135px;
+  }
+  section {
+    top: auto;
+    bottom: 130px;
+    transform: none;
+  }
+  section button,
+  .square {
+    width: 37px;
+    height: 40px;
+  }
+  .guide {
+    margin-top: 10px;
+  }
+}
+@media (max-height: 650px) {
+  footer {
+    bottom: 6px;
+  }
+  .guide {
+    display: none;
+  }
+  nav button {
+    height: 40px;
+    flex-direction: row;
+    min-width: 0;
+  }
+  section {
+    top: 42%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .files {
+    bottom: 76px;
+  }
+}
+
+.detail header,
+.detail .guide {
+  background: #fffffff0;
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  box-shadow: 0 3px 16px #25242112;
+}
+.detail header {
+  padding: 8px 14px;
+  margin: -8px -14px;
+}
+.detail .guide {
+  width: fit-content;
+  margin: 10px auto 0;
+  padding: 3px 15px;
+}
+.detail .guide svg:first-child {
+  margin-left: 0;
+}
+@media (min-height: 621px) and (max-height: 790px) {
+  footer {
+    bottom: 10px;
+  }
+  .guide {
+    margin-top: 8px;
+  }
+  nav.panel {
+    padding: 5px;
+  }
+  nav button {
+    height: 43px;
+  }
+}
+
+.boot {
+  position: absolute;
+  inset: 0;
+  background: center/auto min(100vh, 88vw) no-repeat url("./boot.jpg");
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  pointer-events: none;
+}
+.boot span {
+  position: absolute;
+  bottom: 17%;
+  left: 50%;
+  background: #fffe;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: bold 12px Arial;
+  color: #935332;
+}
+.boot span:before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ba704744;
+  border-top-color: #ba7047;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+canvas {
+  position: relative;
+}
+.failed p {
+  background: white;
+  padding: 16px;
+}
+.failed aside,
+.failed section,
+.failed footer {
+  display: none;
+}
