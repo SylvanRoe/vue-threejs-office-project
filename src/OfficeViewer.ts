@@ -30,7 +30,7 @@ const labels = [
   "前台",
   "会客室",
   "茶水间",
-  "洽谈区",
+  "休闲区",
 ];
 const icons = [
   Box,

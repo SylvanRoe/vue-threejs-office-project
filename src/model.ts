@@ -7,7 +7,7 @@ export function kit(scene: T.Scene) {
     const c = document.createElement("canvas");
     c.width = c.height = 1024;
     const g = c.getContext("2d")!;
-    g.fillStyle = kind === "wood" ? "#aa7556" : "#f7efe9";
+    g.fillStyle = kind === "wood" ? "#9a7860" : "#f7efe9";
     g.fillRect(0, 0, 1024, 1024);
     if (kind === "wood")
       for (let i = 0; i < 16000; i++) {
@@ -20,23 +20,54 @@ export function kit(scene: T.Scene) {
         );
       }
     if (kind === "stone") {
-      for (let i = 0; i < 300; i++) {
+      // Four large-format polished tiles with soft tonal variation, veining and hairline joints
+      const tones = ["#f3eee8", "#eee8e1", "#f0ebe4", "#ece6de"];
+      for (let i = 0; i < 2; i++)
+        for (let j = 0; j < 2; j++) {
+          g.fillStyle = tones[i * 2 + j];
+          g.fillRect(i * 512, j * 512, 512, 512);
+        }
+      for (let i = 0; i < 70; i++) {
         let x = rand() * 1024,
-          y = rand() * 1024;
+          y = rand() * 1024,
+          r = 110 + rand() * 230,
+          dark = rand() < 0.5,
+          gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, dark ? "#b8a79114" : "#ffffff26");
+        gr.addColorStop(1, dark ? "#b8a79100" : "#ffffff00");
+        g.fillStyle = gr;
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.fill();
+      }
+      for (let i = 0; i < 22; i++) {
+        let x = rand() * 1024,
+          y = rand() * 1024,
+          a = rand() * Math.PI * 2;
         g.beginPath();
         g.moveTo(x, y);
-        for (let j = 0; j < 34; j++) {
-          x += rand() * 10 - 3;
-          y += rand() * 11 - 4;
+        for (let j = 0; j < 30; j++) {
+          a += Math.sin(j * 0.55 + i) * 0.42 + (rand() - 0.5) * 0.3;
+          x += Math.cos(a) * (13 + rand() * 15);
+          y += Math.sin(a) * (13 + rand() * 15);
           g.lineTo(x, y);
         }
-        g.strokeStyle = "#99775a10";
-        g.lineWidth = rand() * 3;
+        g.strokeStyle = rand() < 0.5 ? "#a8958012" : "#ffffff2b";
+        g.lineWidth = 0.6 + rand() * 1.5;
         g.stroke();
       }
-      g.strokeStyle = "#bcae9e";
-      g.lineWidth = 3;
-      g.strokeRect(0, 0, 1024, 1024);
+      g.strokeStyle = "#c8beb1";
+      g.lineWidth = 2;
+      for (let k of [0, 512, 1023]) {
+        g.beginPath();
+        g.moveTo(k, 0);
+        g.lineTo(k, 1024);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(0, k);
+        g.lineTo(1024, k);
+        g.stroke();
+      }
     }
     if (kind === "art" || kind === "rug") {
       for (let i = 0; i < 6; i++) {
@@ -75,7 +106,7 @@ export function kit(scene: T.Scene) {
     art: tex("art"),
     rug: tex("rug"),
   };
-  maps.stone.repeat.set(20, 17);
+  maps.stone.repeat.set(11.7, 10);
   maps.rug.repeat.set(2, 3);
   maps.rug.wrapT = T.MirroredRepeatWrapping;
   const geo: Record<string, T.BufferGeometry> = {

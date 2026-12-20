@@ -215,7 +215,7 @@ export function furniture({
     const f = local(x, z, a);
     f(0, 1.57, 0, w, 3.14, 0.2, c);
     f(0, 3.17, 0, w + 0.004, 0.06, 0.205, "#47464a");
-    f(0, 0.06, 0.105, w, 0.12, 0.02, "#82756c");
+    f(0, 0.06, 0.105, w, 0.12, 0.02, "#4d4b50");
   }
   function pane(
     x: number,
